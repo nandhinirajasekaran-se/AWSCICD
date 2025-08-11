@@ -2,6 +2,9 @@
 
 # CI/CD Pipeline – Jenkins + ECR + Argo CD + EKS
 
+
+![Dashboard view](assets/PipeLine.png)
+
 This repository describes the CI/CD pipeline for our microservice deployment on AWS EKS using Jenkins, Amazon ECR, and Argo CD.
 
 ## Overview
@@ -18,15 +21,25 @@ The pipeline automates the process of:
 
 Developer
 └─(1) git push ─────────────► Git (repo: app)
+
 └─(2) webhook ─────► Jenkins (EC2)
+
 ├─(3) build & test
+
 ├─(4) docker build:tag (SHA)
+
 ├─(5) push image ─────► Amazon ECR
+
 └─(6) update image tag in GitOps repo
+
 Git (repo: manifests)
+
 └─(7) push manifests ───────► Argo CD (in EKS)
+
 └─(8) sync/apply ───► Amazon EKS
+
 └─(9) rollout Deploy/Service/Ingress
+
 └─(10) app exposed via LB → Users
 
 
@@ -51,3 +64,5 @@ Git (repo: manifests)
 7. Argo CD detects changes in GitOps repo and applies them to EKS.
 8. Kubernetes rolls out updated pods.
 9. Service/Ingress exposes the new version to users.
+
+![Trading Flow](assets/ArgoCD.png)
